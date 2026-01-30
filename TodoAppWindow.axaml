@@ -11,6 +11,7 @@
 
         <StackPanel>
             <TextBox x:Name="newTaskText" Width="250" Watermark="Enter task description"/>
+            <TextBox x:Name="categoryText" Width="250" Watermark="Enter category (default: General)"/>
             <ComboBox x:Name="filterCombo" Width="250" SelectedIndex="0" SelectionChanged="OnFilterChanged">
                 <ComboBoxItem>All Tasks</ComboBoxItem>
                 <ComboBoxItem>Low Priority</ComboBoxItem>
@@ -29,6 +30,7 @@
             <Button x:Name="addButton" Click="OnAddClick">Add</Button>
             <Button x:Name="removeButton" Click="OnRemoveClick">Remove</Button>
             <Button x:Name="toggleButton" Click="OnToggleClick">Toggle</Button>
+            <Button x:Name="setCategoryButton" Click="OnSetCategoryClick">Set Category</Button>
         </StackPanel>
     </StackPanel>
 
