@@ -30,5 +30,6 @@ namespace TodoListApp
         public bool IsDone { get; set; } = false;
         public Priority Priority { get; set; } = Priority.Medium;
         public Mood Mood { get; set; } = Mood.None;
+        public string Category { get; set; } = "";
     }
 }

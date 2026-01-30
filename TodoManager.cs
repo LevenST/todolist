@@ -14,17 +14,26 @@ namespace TodoListApp
     
     public class TodoManager
     {
+        private const string DefaultCategory = "General";
         private List<TodoItem> tasks = [];
         public IReadOnlyList<TodoItem> Tasks => tasks.AsReadOnly();
         private const string FilePath = "tasks.json";
 
+        private static string NormalizeCategory(string? category)
+        {
+            if (string.IsNullOrWhiteSpace(category))
+                return DefaultCategory;
+            return category.Trim();
+        }
+
         // Add new task to task list 
-        public void AddTask(string description, Priority priority)
+        public void AddTask(string description, Priority priority, string? category)
         {
             tasks.Add(new TodoItem
             {
                 Description = description,
-                Priority = priority
+                Priority = priority,
+                Category = NormalizeCategory(category)
             });
 
             SortTasks();
@@ -55,12 +64,21 @@ namespace TodoListApp
             }
         }
 
+        public void SetTaskCategory(int index, string? category)
+        {
+            if (index < 0 || index >= tasks.Count)
+                return;
+
+            tasks[index].Category = NormalizeCategory(category);
+            SortTasks();
+        }
     
         public void SortTasks()
         {
             // Sort tasks after toggling to maintain order
             tasks = [.. tasks
-                .OrderByDescending(t => t.Priority)
+                .OrderBy(t => NormalizeCategory(t.Category))
+                .ThenByDescending(t => t.Priority)
                 .ThenBy(t => t.IsDone)
                 .ThenBy(t => t.Description)];
         }
@@ -95,9 +113,15 @@ namespace TodoListApp
                         return;
                     }
 
+                    foreach (var task in loadedTasks)
+                    {
+                        task.Category = NormalizeCategory(task.Category);
+                    }
+
                     // Sort: by priority descending, then by completion status, then alphabetically
                     tasks = loadedTasks
-                        .OrderByDescending(t => t.Priority)
+                        .OrderBy(t => NormalizeCategory(t.Category))
+                        .ThenByDescending(t => t.Priority)
                         .ThenBy(t => t.IsDone)
                         .ThenBy(t => t.Description)
                         .ToList();
