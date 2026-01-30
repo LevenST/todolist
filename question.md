@@ -1,0 +1,1 @@
+create categories for tasks so the user can put tasks into a category. categories should be visually separate

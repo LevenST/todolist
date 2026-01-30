@@ -1,0 +1,129 @@
+[
+    {
+      "rubric_id": "R01",
+      "rubric_content": "代码变更必须实现“任务分类（category）”能力：数据模型中存在可序列化的分类字段（例如 `TodoItem.Category` 或等价字段），用于存储每条任务所属分类。",
+      "type": "Instruction Following",
+      "necessity": "Explicit",
+      "rationale": "题目明确要求“create categories for tasks”，属于核心显性目标；可通过静态检查模型类/序列化契约是否新增分类字段来验证。"
+    },
+    {
+      "rubric_id": "R02",
+      "rubric_content": "UI 必须让不同分类“视觉上明显分隔”：在 `TodoAppWindow.axaml` 或等价 UI 定义中存在按分类分组的呈现结构（如分组容器/分组标题/分隔线/GroupBox/Expander 等），而不是仅在单行文本里拼接显示分类名。",
+      "type": "Instruction Following",
+      "necessity": "Explicit",
+      "rationale": "题目明确要求“categories should be visually separate”；可通过静态查看 XAML 结构是否引入按分类分组/分隔的控件层级来判定。"
+    },
+    {
+      "rubric_id": "R03",
+      "rubric_content": "新增分类功能不得破坏现有核心能力：新增/删除任务、切换完成状态、优先级筛选（如已存在）仍然在代码层面可达且未被移除（相关方法/命令/事件处理仍存在且可编译）。",
+      "type": "Correctness",
+      "necessity": "Implicit",
+      "rationale": "在既有 Todo 应用中，新增功能应保持回归稳定性；可通过静态 diff 检查关键方法/绑定是否被删除或签名破坏来验证。"
+    },
+    {
+      "rubric_id": "R04",
+      "rubric_content": "任务持久化必须包含分类字段：保存到 `tasks.json` 的序列化输出包含 category（或等价命名）字段，而不是仅在内存中存在分类。",
+      "type": "Correctness",
+      "necessity": "Implicit",
+      "rationale": "Repo 介绍明确任务以 JSON 持久化，分类作为任务属性应随任务一起保存；可通过静态检查序列化模型/写文件逻辑是否包含分类字段验证。"
+    },
+    {
+      "rubric_id": "R05",
+      "rubric_content": "读取旧版数据必须向后兼容：当 `tasks.json` 中缺失 category 字段时，加载逻辑不会抛异常，并会为任务赋予默认分类（如 \"Uncategorized\" 或空字符串统一归类）。",
+      "type": "Correctness",
+      "necessity": "Implicit",
+      "rationale": "这是高频回归风险点（旧数据升级）；可通过静态检查反序列化默认值/空值处理分支（null-coalescing、默认初始化等）来验证。"
+    },
+    {
+      "rubric_id": "R06",
+      "rubric_content": "分类输入必须进行规范化处理：对用户输入的分类名至少进行 `Trim()`（或等价去首尾空白）并拒绝纯空白分类（例如将其归为默认分类）。",
+      "type": "Security",
+      "necessity": "Implicit",
+      "rationale": "未规范化会导致同名分类被拆分（\"Work\" vs \"Work \")、以及空白分类造成 UI/持久化异常；可静态检查输入处理链路是否包含 Trim/空白判断。"
+    },
+    {
+      "rubric_id": "R07",
+      "rubric_content": "分类名必须有长度上限（例如 ≤ 50/100 字符），超出时在代码层面被截断或拒绝保存，避免 UI 失控和持久化膨胀风险。",
+      "type": "Security",
+      "necessity": "Implicit",
+      "rationale": "无上限会引入资源消耗与 UI 渲染风险；可通过静态检查是否存在长度常量/校验分支来判定。"
+    },
+    {
+      "rubric_id": "R08",
+      "rubric_content": "分类展示必须对 `null` 分类安全：任何用于分组/显示的绑定或逻辑都不会对 `Category` 直接调用 `.ToString()`/`.Length` 等而导致 NullReferenceException。",
+      "type": "Correctness",
+      "necessity": "Implicit",
+      "rationale": "新增字段初期最常见崩溃源是空值；可通过静态检查分组 key、显示绑定、比较/排序逻辑是否做空值兜底来验证。"
+    },
+    {
+      "rubric_id": "R09",
+      "rubric_content": "分组后的 UI 必须保持任务操作可用：在分类分组视图中，用户仍可对具体任务执行“完成/删除”等操作（对应命令/事件绑定存在且绑定到单个任务项）。",
+      "type": "Correctness",
+      "necessity": "Implicit",
+      "rationale": "分组 UI 容易导致 item 级操作绑定丢失；可通过静态检查 XAML DataContext/CommandParameter 是否仍指向任务项来验证。"
+    },
+    {
+      "rubric_id": "R10",
+      "rubric_content": "分类的“视觉分隔”不得仅依赖颜色差异：必须存在结构性分隔（如标题/容器边框/间距/分割线控件）以满足可访问性与主题兼容性。",
+      "type": "Security",
+      "necessity": "Implicit",
+      "rationale": "仅靠颜色会在暗色主题、色弱场景下失效，属于交互体验与可访问性风险；可静态检查是否存在 Separator/GroupBox/Header 等结构元素。"
+    },
+    {
+      "rubric_id": "R11",
+      "rubric_content": "分类分组应具备确定性顺序：分类列表在 UI 或分组逻辑中使用明确的排序规则（如按名称升序、或将默认分类固定位置），避免每次运行顺序不稳定。",
+      "type": "Efficiency & performance",
+      "necessity": "Implicit",
+      "rationale": "非确定性顺序会造成体验混乱与难以测试；可通过静态检查是否调用排序（OrderBy/Comparer）或固定默认分类位置的逻辑验证。"
+    },
+    {
+      "rubric_id": "R12",
+      "rubric_content": "分类实现不得引入不必要的磁盘/路径风险：`tasks.json` 的读写路径不能由用户输入的分类名拼接生成（即分类名不得参与文件路径构造）。",
+      "type": "Security",
+      "necessity": "Implicit",
+      "rationale": "若将分类名用于路径拼接会引入路径遍历与任意文件写入风险；可静态检查文件路径构造是否仅使用固定/已存在位置，而非 Category 参与。"
+    },
+    {
+      "rubric_id": "R13",
+      "rubric_content": "分类引入后必须避免重复计算导致的明显性能风险：分组集合不应在每次 UI 渲染/每个 getter 调用时重新遍历全部任务生成（如避免在绑定属性 getter 中 `GroupBy` 每次计算）。",
+      "type": "Efficiency & performance",
+      "necessity": "Implicit",
+      "rationale": "Avalonia 绑定会频繁读取属性，重复分组会导致卡顿；可通过静态检查分组是否缓存/在变更时更新而非 getter 即算来验证。"
+    },
+    {
+      "rubric_id": "R14",
+      "rubric_content": "分类相关命名与结构应可维护：新增的模型字段、集合与 UI 绑定名称语义清晰（如 `Category`, `Categories`, `GroupedTasks`），避免使用 `tmp1`/`data` 等无意义命名。",
+      "type": "Readability & Maintainability",
+      "necessity": "Implicit",
+      "rationale": "可维护性是长期质量要求；可通过静态检查新增符号命名是否具备语义、与现有风格一致来判定。"
+    },
+    {
+      "rubric_id": "R15",
+      "rubric_content": "若新增了用户可编辑的分类输入控件（如 TextBox/ComboBox），必须在 UI 上提供明确标签/提示文本（Label/Watermark/Placeholder 等），避免用户无法理解输入含义。",
+      "type": "Correctness",
+      "necessity": "Implicit",
+      "rationale": "这是交互体验关键点；可通过静态检查 XAML 是否为分类输入提供 Label/Watermark（或等价提示）验证。"
+    },
+    {
+      "rubric_id": "R16",
+      "rubric_content": "分类功能相关的改动必须避免引入敏感信息硬编码：代码中不得新增明文凭据、token、外部服务密钥等与本地 Todo 应用无关的敏感常量。",
+      "type": "Security",
+      "necessity": "Implicit",
+      "rationale": "安全基线要求，且与本任务无关的敏感信息属于高风险；可通过静态扫描新增常量/配置字符串（形如 API key/token/password）来验证。"
+    },
+    {
+      "rubric_id": "R17",
+      "rubric_content": "新增分类相关代码必须遵守现有 C# 命名与可空性约定：公开属性/类型使用 PascalCase，且对可能为空的引用类型使用可空标注（如 `string?`）或通过初始化保证非空。",
+      "type": "Coding Style",
+      "necessity": "Implicit",
+      "rationale": "代码风格与可空性约定属于隐性一致性要求，直接影响可读性与空引用风险；可通过静态检查新增符号命名与可空标注/初始化方式验证。"
+    },
+    {
+      "rubric_id": "R18",
+      "rubric_content": "若引入了非直观的分类分组/默认分类策略（例如默认分类名、排序规则、合并空白分类），对应代码附近必须有简短注释说明该策略的意图，避免维护者误改。",
+      "type": "Documentation & Comments",
+      "necessity": "Implicit",
+      "rationale": "该类策略属于易被误解的业务规则，适当注释能降低回归风险；可通过静态检查相关逻辑附近是否存在解释性注释来验证。"
+    }
+  ]
+  

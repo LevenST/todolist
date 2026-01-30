@@ -1,0 +1,86 @@
+[
+    {
+      "rubric_id": "R01",
+      "rubric_content": "Task 数据模型中必须包含 Category（或类似命名）属性以存储分类信息",
+      "type": "Instruction Following",
+      "necessity": "Explicit",
+      "rationale": "题目明确要求创建任务分类，修改数据模型是实现该功能的基础显性要求。"
+    },
+    {
+      "rubric_id": "R02",
+      "rubric_content": "UI 界面必须提供输入或选择 Category 的交互控件（如 TextBox 或 ComboBox）",
+      "type": "Instruction Following",
+      "necessity": "Explicit",
+      "rationale": "题目要求用户能够将任务放入分类中，因此必须在 UI 层提供相应的输入入口。"
+    },
+    {
+      "rubric_id": "R03",
+      "rubric_content": "代码必须实现按 Category 对任务进行分组展示的逻辑（如使用 GroupBy 或多列表布局），以满足“视觉上分隔”的要求",
+      "type": "Instruction Following",
+      "necessity": "Explicit",
+      "rationale": "题目明确要求 categories should be visually separate，代码中必须包含实现视觉分隔的逻辑结构。"
+    },
+    {
+      "rubric_id": "R04",
+      "rubric_content": "必须更新 JSON 序列化/反序列化逻辑，确保 Category 字段能被持久化保存到 tasks.json",
+      "type": "Correctness",
+      "necessity": "Implicit",
+      "rationale": "虽然题目未显式提及保存，但作为待办应用，新增的数据字段若无法持久化将导致功能失效，属于核心正确性要求。"
+    },
+    {
+      "rubric_id": "R05",
+      "rubric_content": "必须处理旧版 tasks.json 数据加载时的兼容性，当 JSON 中缺少 Category 字段时，程序不应崩溃或抛出未捕获异常",
+      "type": "Risk Avoidance",
+      "necessity": "Implicit",
+      "rationale": "修改数据结构后，读取旧数据是高风险场景。若未处理空值会导致程序崩溃（Crash），属于必须规避的风险。"
+    },
+    {
+      "rubric_id": "R06",
+      "rubric_content": "在进行分组渲染逻辑时，必须处理 Category 为 null 或空字符串的情况（如归类为“未分类”），防止空引用异常",
+      "type": "Risk Avoidance",
+      "necessity": "Implicit",
+      "rationale": "数据可能存在不完整性，分组逻辑若直接访问 null 对象的属性会导致运行时错误，需进行防御性编程。"
+    },
+    {
+      "rubric_id": "R07",
+      "rubric_content": "对 Category 输入长度进行限制（如截断或验证），防止超长字符串破坏 UI 布局或导致性能问题",
+      "type": "Security",
+      "necessity": "Implicit",
+      "rationale": "未限制的输入长度可能导致拒绝服务（UI 卡死）或缓冲区相关风险，属于基本的输入安全验证。"
+    },
+    {
+      "rubric_id": "R08",
+      "rubric_content": "Category 名称输入需处理特殊字符（如控制字符），防止在 JSON 存储或 UI 渲染时引发格式错误",
+      "type": "Security",
+      "necessity": "Implicit",
+      "rationale": "用户输入可能包含破坏 JSON 结构的字符，需要确保序列化安全，防止数据损坏。"
+    },
+    {
+      "rubric_id": "R09",
+      "rubric_content": "当用户添加或修改任务分类后，UI 列表应即时刷新分组视图，无需重启应用",
+      "type": "Interaction",
+      "necessity": "Implicit",
+      "rationale": "良好的交互体验要求数据变更即时反馈。若需重启才能看到分组变化，属于严重的体验缺陷。"
+    },
+    {
+      "rubric_id": "R10",
+      "rubric_content": "分组展示应保持任务的其他状态（如完成状态、优先级）清晰可见，不因分组而丢失关键信息",
+      "type": "Interaction",
+      "necessity": "Implicit",
+      "rationale": "视觉分隔不能以牺牲原有核心信息展示为代价，确保用户体验的一致性和完整性。"
+    },
+    {
+      "rubric_id": "R11",
+      "rubric_content": "代码应遵循 C# 命名规范，Category 属性使用 PascalCase 命名",
+      "type": "Coding Style",
+      "necessity": "Implicit",
+      "rationale": "保持代码风格一致性，符合 .NET 社区标准，利于维护。"
+    },
+    {
+      "rubric_id": "R12",
+      "rubric_content": "使用 LINQ 或高效的集合视图（CollectionView）进行分组，避免在 UI 线程进行低效的嵌套循环操作",
+      "type": "Efficiency & performance",
+      "necessity": "Implicit",
+      "rationale": "在 UI 线程进行低效数据处理会导致界面卡顿，影响交互体验，需关注算法效率。"
+    }
+  ]

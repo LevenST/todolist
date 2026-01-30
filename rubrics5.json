@@ -1,0 +1,115 @@
+[
+    {
+      "rubric_id": "R01",
+      "rubric_content": "代码变更必须实现“为任务创建分类（category）并允许用户将任务归入某个分类”的能力，而不是仅增加占位 UI 或静态文本。",
+      "type": "Instruction Following",
+      "necessity": "Explicit",
+      "rationale": "题目明确要求“create categories for tasks so the user can put tasks into a category”，可通过检查是否存在可编辑/可赋值的分类字段与相关 UI/逻辑来静态判定。"
+    },
+    {
+      "rubric_id": "R02",
+      "rubric_content": "`TodoItem`（或等价任务模型）中必须新增一个可序列化的分类字段/属性（例如 `Category`），且该字段在保存到 `tasks.json` 时会被持久化。",
+      "type": "Correctness",
+      "necessity": "Implicit",
+      "rationale": "分类属于任务数据的一部分，合理推断应随任务一起持久化；可通过静态检查模型字段与 JSON 序列化/反序列化路径是否包含该字段验证。"
+    },
+    {
+      "rubric_id": "R03",
+      "rubric_content": "加载旧版 `tasks.json`（不含分类字段）时必须有兼容逻辑：不会抛出异常导致应用无法启动，且为缺失分类的任务提供明确默认分类（如 \"Uncategorized\"）。",
+      "type": "Correctness",
+      "necessity": "Implicit",
+      "rationale": "新增字段会带来数据迁移风险，属于稳定性/回归风险规避；可通过检查反序列化后的空值处理与默认值赋予逻辑静态验证。"
+    },
+    {
+      "rubric_id": "R04",
+      "rubric_content": "界面中必须以“视觉上可区分”的方式呈现分类（例如分类分组标题、分隔线、不同背景块、折叠面板等），而不是仅在每条任务旁显示分类文字。",
+      "type": "Instruction Following",
+      "necessity": "Explicit",
+      "rationale": "题目明确要求“categories should be visually separate”；可通过检查 `TodoAppWindow.axaml` 是否存在分组/容器/样式区分结构来判定。"
+    },
+    {
+      "rubric_id": "R05",
+      "rubric_content": "用户必须能在 UI 中为“新建任务”指定分类（例如下拉框/输入框），且该分类会随任务创建写入模型，而非只能事后手改文件。",
+      "type": "Correctness",
+      "necessity": "Implicit",
+      "rationale": "“put tasks into a category”在交互上通常包含创建时选择分类；可静态检查新增任务相关控件绑定与创建逻辑是否传递分类字段。"
+    },
+    {
+      "rubric_id": "R06",
+      "rubric_content": "对已有任务的分类变更必须可通过 UI 完成（例如编辑分类或移动到其他分类），并能触发保存逻辑更新到 `tasks.json`。",
+      "type": "Correctness",
+      "necessity": "Implicit",
+      "rationale": "分类管理的基本交互通常包含调整归类，且不应仅支持创建时设定；可通过静态检查事件处理/命令与保存调用链验证。"
+    },
+    {
+      "rubric_id": "R07",
+      "rubric_content": "分类名称的输入必须做基本校验与规范化：拒绝/纠正空字符串或全空白；对 `null` 做兜底；避免产生不可见分类导致 UI 分组异常。",
+      "type": "Correctness",
+      "necessity": "Implicit",
+      "rationale": "这是常见边界条件与风险规避，能减少分组渲染与序列化空值风险；可通过检查校验函数/条件分支与默认值逻辑静态验证。"
+    },
+    {
+      "rubric_id": "R08",
+      "rubric_content": "当 `tasks.json` 内容损坏或反序列化失败时，必须捕获异常并以非崩溃方式处理（例如回退为空列表并提示），不得让应用直接崩溃。",
+      "type": "Security",
+      "necessity": "Implicit",
+      "rationale": "外部文件属于不可信输入，稳健处理可降低拒绝服务式崩溃风险；可通过静态检查读取/反序列化处是否有异常捕获与降级路径验证。"
+    },
+    {
+      "rubric_id": "R09",
+      "rubric_content": "不得引入任何会执行外部输入的危险行为（例如 `Process.Start` 执行分类名/任务名拼接命令，或通过反射/脚本执行不可信内容）。",
+      "type": "Security",
+      "necessity": "Implicit",
+      "rationale": "分类与任务文本是用户输入，必须避免命令执行/注入风险；可通过静态检查是否新增此类 API 调用并追溯参数来源验证。"
+    },
+    {
+      "rubric_id": "R10",
+      "rubric_content": "新增/修改的文件 IO 必须限制在应用预期的数据文件（如 `tasks.json`）范围内，不得允许用户通过分类名影响文件路径（防止路径穿越/任意文件写入）。",
+      "type": "Security",
+      "necessity": "Implicit",
+      "rationale": "分类名不应参与路径拼接，否则存在任意文件写风险；可通过静态检查是否使用分类名构造路径或文件名验证。"
+    },
+    {
+      "rubric_id": "R11",
+      "rubric_content": "分类分组的 UI 更新必须是响应式的：当任务新增/删除/切换完成状态/修改分类时，分组展示会同步更新，而不是需要重启应用或手动刷新。",
+      "type": "Readability & Maintainability",
+      "necessity": "Implicit",
+      "rationale": "良好交互体验要求数据变化驱动 UI 刷新；可通过静态检查是否使用可观察集合/属性变更通知（如 `INotifyPropertyChanged`）与正确绑定验证。"
+    },
+    {
+      "rubric_id": "R12",
+      "rubric_content": "分类的“视觉分隔”实现不得依赖硬编码像素与重复 XAML 块的大量复制粘贴；应通过样式/模板/分组控件实现可维护的结构。",
+      "type": "Readability & Maintainability",
+      "necessity": "Implicit",
+      "rationale": "视觉分隔如果通过重复布局实现会带来维护风险；可通过静态检查 XAML 是否存在明显重复块、是否复用 `Style`/`DataTemplate`/分组结构验证。"
+    },
+    {
+      "rubric_id": "R13",
+      "rubric_content": "分类相关代码不得在 UI 线程上进行不必要的重度计算或全量重建导致卡顿（例如每次输入字符都全量重组集合）；应避免明显的 O(n^2) 重组逻辑。",
+      "type": "Efficiency & performance",
+      "necessity": "Implicit",
+      "rationale": "桌面 GUI 的交互体验与性能相关，避免卡顿属于隐性要求；可通过静态检查分组/重算触发点与算法结构（嵌套循环、频繁重建集合）验证。"
+    },
+    {
+      "rubric_id": "R14",
+      "rubric_content": "代码变更不得引入敏感信息泄露（例如提交 API Key、个人路径、调试日志打印完整 `tasks.json` 内容到控制台/文件）。",
+      "type": "Security",
+      "necessity": "Implicit",
+      "rationale": "安全与隐私是通用隐性要求；可通过静态扫描是否出现疑似密钥字符串、硬编码个人路径、或新增大量敏感日志输出验证。"
+    },
+    {
+      "rubric_id": "R15",
+      "rubric_content": "新增的分类功能必须与现有功能（新增/删除、切换完成状态、优先级筛选、保存/加载）兼容：不得删除或破坏原有字段与行为。",
+      "type": "Correctness",
+      "necessity": "Implicit",
+      "rationale": "Repo 介绍明确已有核心能力，新增功能应避免回归；可通过静态对比关键方法签名/调用链与字段是否被移除或语义改变验证。"
+    },
+    {
+      "rubric_id": "R16",
+      "rubric_content": "分类相关命名与结构需符合 C#/.NET 约定（PascalCase 属性/类名、清晰语义命名），不得引入明显不一致或难以理解的命名（如 `c1`, `tmp2`）。",
+      "type": "Coding Style",
+      "necessity": "Implicit",
+      "rationale": "代码风格一致性属于隐性质量要求；可通过静态检查新增标识符命名与现有风格一致性验证。"
+    }
+  ]
+  

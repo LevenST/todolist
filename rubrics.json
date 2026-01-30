@@ -1,0 +1,114 @@
+[
+  {
+    "rubric_id": "R01",
+    "rubric_content": "代码必须实现将任务分配到指定分类的功能，任务对象需要包含分类标识",
+    "type": "Instruction Following",
+    "necessity": "Explicit",
+    "rationale": "题目明确要求用户可以将任务放入分类中，这是核心功能需求。可通过检查 TodoItem 类是否包含分类相关属性来验证。"
+  },
+  {
+    "rubric_id": "R02",
+    "rubric_content": "UI 界面中分类必须有明显的视觉区分（如不同颜色、边框、分组容器、间距等），用户能够清晰辨识不同分类",
+    "type": "Instruction Following",
+    "necessity": "Explicit",
+    "rationale": "题目明确要求'分类应该在视觉上是分离的'（visually separate），这是显性的 UI 交互要求。可通过检查 AXAML 文件中的样式定义和布局结构来验证。"
+  },
+  {
+    "rubric_id": "R03",
+    "rubric_content": "分类数据必须持久化保存到 JSON 文件中（与现有的 tasks.json 集成或单独文件），应用重启后分类信息不丢失",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "Repo 介绍中提到应用支持 JSON 持久化保存任务，新增的分类功能也应遵循相同的数据持久化模式，这是从现有功能合理推断的隐性要求。可通过检查序列化逻辑来验证。"
+  },
+  {
+    "rubric_id": "R04",
+    "rubric_content": "JSON 文件的读取和写入操作必须包含异常处理（try-catch），防止文件损坏、格式错误或 I/O 异常导致应用崩溃或数据丢失",
+    "type": "Security",
+    "necessity": "Implicit",
+    "rationale": "文件操作存在失败风险，异常处理是保证应用稳定性和数据安全的必要措施。可通过检查文件读写代码是否包含 try-catch 块来验证。"
+  },
+  {
+    "rubric_id": "R05",
+    "rubric_content": "用户输入的分类名称必须进行有效性验证，包括非空检查、长度限制（如不超过 50 字符），避免空白分类或过长文本导致 UI 显示异常",
+    "type": "Security",
+    "necessity": "Implicit",
+    "rationale": "用户输入验证是防止异常数据和提升应用健壮性的基本安全措施。可通过检查分类创建逻辑中是否包含输入验证来确认。"
+  },
+  {
+    "rubric_id": "R06",
+    "rubric_content": "必须防止创建重复的分类名称，确保分类名称唯一性，避免用户混淆和数据管理混乱",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "分类名称唯一性是数据完整性的基本要求，可从任务管理的业务逻辑合理推断。可通过检查创建分类时是否有重复性检查来验证。"
+  },
+  {
+    "rubric_id": "R07",
+    "rubric_content": "删除分类时必须妥善处理该分类下的所有任务（如移动到默认分类、提示用户选择、或拒绝删除），避免产生孤立任务或应用崩溃",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "这是关联数据完整性的关键风险点，删除操作必须考虑级联影响。可通过检查删除分类的代码逻辑是否处理关联任务来验证。"
+  },
+  {
+    "rubric_id": "R08",
+    "rubric_content": "修改任务的分类时必须验证目标分类是否存在，防止分配到无效分类导致数据不一致",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "引用完整性是数据一致性的基本要求，防止悬空引用。可通过检查任务分类更新逻辑中是否有存在性验证来确认。"
+  },
+  {
+    "rubric_id": "R09",
+    "rubric_content": "分类列表在 UI 中应支持滚动或分页，防止分类数量过多时导致界面溢出或显示不全",
+    "type": "Efficiency & performance",
+    "necessity": "Implicit",
+    "rationale": "这是 UI 可扩展性和交互体验的隐性要求，防止边界场景下的显示问题。可通过检查 UI 控件是否使用 ScrollViewer 或类似容器来验证。"
+  },
+  {
+    "rubric_id": "R10",
+    "rubric_content": "任务在不同分类中的显示必须清晰，每个分类应有明确的标题或标识，用户能快速定位任务所属分类",
+    "type": "Readability & Maintainability",
+    "necessity": "Explicit",
+    "rationale": "题目要求视觉区分，清晰的分类标识是实现视觉区分的必要条件。可通过检查 UI 布局中是否为每个分类组添加了标题或分组标识来验证。"
+  },
+  {
+    "rubric_id": "R11",
+    "rubric_content": "分类切换或筛选操作的响应时间应在 200 毫秒以内（或采用异步加载 + 加载指示器），确保交互体验流畅",
+    "type": "Efficiency & performance",
+    "necessity": "Implicit",
+    "rationale": "这是交互体验的隐性要求，响应速度直接影响用户体验。可通过代码结构判断是否使用了高效的数据筛选算法和异步模式。"
+  },
+  {
+    "rubric_id": "R12",
+    "rubric_content": "分类相关的类、属性、方法命名必须符合 C# 命名规范（如 PascalCase 用于类名和公共成员，camelCase 用于私有成员），且命名具有语义化",
+    "type": "Coding Style",
+    "necessity": "Implicit",
+    "rationale": "代码风格规范是 C# 项目的基本要求，从 Repo 的技术栈推断。可通过静态代码分析或命名检查来验证。"
+  },
+  {
+    "rubric_id": "R13",
+    "rubric_content": "分类功能的代码结构应遵循关注点分离原则，数据模型、业务逻辑、UI 视图层适当分离，避免代码耦合过重",
+    "type": "Readability & Maintainability",
+    "necessity": "Implicit",
+    "rationale": "这是软件工程的基本原则和可维护性要求，从现有代码结构（TodoItem、TodoManager、TodoAppWindow 分离）推断。可通过检查代码组织结构来验证。"
+  },
+  {
+    "rubric_id": "R14",
+    "rubric_content": "分类功能的实现应具有良好的可扩展性，便于未来添加分类的颜色、图标、排序等属性，避免硬编码和紧耦合设计",
+    "type": "Readability & Maintainability",
+    "necessity": "Implicit",
+    "rationale": "可扩展性是优秀软件设计的隐性要求，从任务管理应用的演进需求合理推断。可通过检查数据模型的灵活性和代码的抽象程度来评估。"
+  },
+  {
+    "rubric_id": "R15",
+    "rubric_content": "代码中不应包含冗余的分类数据副本或无效的分类引用，避免数据不一致和内存浪费",
+    "type": "Efficiency & performance",
+    "necessity": "Implicit",
+    "rationale": "这是风险规避和性能优化的隐性要求，防止数据冗余导致的问题。可通过代码审查和数据流分析来验证。"
+  },
+  {
+    "rubric_id": "R16",
+    "rubric_content": "必须为无分类的任务提供默认处理方案（如默认分类或'未分类'标签），确保所有任务都能被正确显示和管理",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "这是完整性和向后兼容性的隐性要求，已有任务在引入分类功能后需要被妥善处理。可通过检查任务加载和显示逻辑来验证。"
+  }
+]

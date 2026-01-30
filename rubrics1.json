@@ -1,0 +1,100 @@
+[
+    {
+      "rubric_id": "R01",
+      "rubric_content": "The TodoItem class must include a new property for Category (e.g., string Category)",
+      "type": "Instruction Following",
+      "necessity": "Explicit",
+      "rationale": "The prompt explicitly asks to 'create categories for tasks', which requires a data model update to store this information. This is verifiable by checking the TodoItem class definition."
+    },
+    {
+      "rubric_id": "R02",
+      "rubric_content": "The UI must visually separate tasks based on their category (e.g., using headers, groups, or distinct sections)",
+      "type": "Instruction Following",
+      "necessity": "Explicit",
+      "rationale": "The prompt explicitly states 'categories should be visually separate'. This is a core UI requirement verifiable by checking the XAML for grouping controls (like ItemsControl.GroupStyle) or layout logic."
+    },
+    {
+      "rubric_id": "R03",
+      "rubric_content": "The application must persist the Category data to the tasks.json file",
+      "type": "Correctness",
+      "necessity": "Implicit",
+      "rationale": "Since the app persists tasks to JSON (as per introduction), the new Category field must also be saved to ensure data isn't lost on restart. This is an implicit requirement for a functional todo app."
+    },
+    {
+      "rubric_id": "R04",
+      "rubric_content": "The code must handle loading existing tasks.json files that do not contain the 'Category' field without crashing",
+      "type": "Risk Avoidance",
+      "necessity": "Implicit",
+      "rationale": "Backward compatibility is critical. Existing users will have JSON files without the new field. The deserialization logic must handle missing fields gracefully (e.g., assigning a default value or null) to avoid runtime crashes."
+    },
+    {
+      "rubric_id": "R05",
+      "rubric_content": "Input validation must be implemented for the Category name to prevent excessively long strings (e.g., > 50 chars)",
+      "type": "Security",
+      "necessity": "Implicit",
+      "rationale": "Preventing buffer overflow or UI layout breaking attacks via massive strings is a standard security/stability practice. Unbounded string inputs are a risk."
+    },
+    {
+      "rubric_id": "R06",
+      "rubric_content": "The Category input must be sanitized or validated to prevent control characters or malformed strings that could corrupt the JSON storage",
+      "type": "Security",
+      "necessity": "Implicit",
+      "rationale": "Since data is stored in JSON, allowing characters that might break JSON formatting (if not properly escaped by the serializer) or system control characters is a security/integrity risk."
+    },
+    {
+      "rubric_id": "R07",
+      "rubric_content": "The UI must provide a mechanism (e.g., TextBox, ComboBox) for users to specify a category when adding or editing a task",
+      "type": "Interaction Experience",
+      "necessity": "Implicit",
+      "rationale": "To 'put tasks into a category' as requested, the user interface must expose an input method for this field. Without it, the feature is unusable."
+    },
+    {
+      "rubric_id": "R08",
+      "rubric_content": "Tasks with no category specified must be handled gracefully (e.g., grouped under 'Uncategorized' or 'None')",
+      "type": "Risk Avoidance",
+      "necessity": "Implicit",
+      "rationale": "Null or empty category values are inevitable (especially from old data). The grouping logic must not crash or hide these tasks; they must remain visible and accessible."
+    },
+    {
+      "rubric_id": "R09",
+      "rubric_content": "The grouping logic must be case-insensitive or explicitly handle case (e.g., 'Work' and 'work' should typically be treated as the same category)",
+      "type": "Interaction Experience",
+      "necessity": "Implicit",
+      "rationale": "From a UX perspective, having separate groups for 'work' and 'Work' is usually undesirable and confusing. Consistent grouping improves the user experience."
+    },
+    {
+      "rubric_id": "R10",
+      "rubric_content": "The new Category property must follow C# naming conventions (PascalCase)",
+      "type": "Coding Style",
+      "necessity": "Implicit",
+      "rationale": "Standard C# coding conventions require public properties to use PascalCase. This ensures code maintainability and consistency with the existing codebase."
+    },
+    {
+      "rubric_id": "R11",
+      "rubric_content": "The grouping logic should be implemented in the ViewModel or Service layer, not in the Code-behind (MVVM compliance)",
+      "type": "Readability & Maintainability",
+      "necessity": "Implicit",
+      "rationale": "Avalonia apps typically follow MVVM. Placing business logic (grouping) in the View (code-behind) reduces testability and maintainability."
+    },
+    {
+      "rubric_id": "R12",
+      "rubric_content": "The UI must update the visual grouping dynamically when a task's category is changed",
+      "type": "Interaction Experience",
+      "necessity": "Implicit",
+      "rationale": "If a user changes a task from 'Work' to 'Personal', the item should visually move to the new group immediately. Stale UI states lead to poor user experience."
+    },
+    {
+      "rubric_id": "R13",
+      "rubric_content": "The implementation must avoid performance degradation when rendering a large list of categorized tasks (e.g., avoiding N+1 rendering issues)",
+      "type": "Efficiency & performance",
+      "necessity": "Implicit",
+      "rationale": "Visual grouping can introduce performance overhead. The implementation should use efficient Avalonia controls (like VirtualizingStackPanel behavior) to ensure the app remains responsive."
+    },
+    {
+      "rubric_id": "R14",
+      "rubric_content": "The Category field must be included in the 'Add Task' validation logic (e.g., allowing it to be optional but ensuring it's processed)",
+      "type": "Risk Avoidance",
+      "necessity": "Implicit",
+      "rationale": "Ensuring the new field flows correctly through the existing validation pipeline prevents logic errors where data is silently dropped."
+    }
+  ]

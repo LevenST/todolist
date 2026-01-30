@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="300"
+        x:Class="TodoListApp.TodoAppWindow"
+        Title="Todo List App">
+    
+    <StackPanel Margin="10">
+        <TextBlock Text="TaskList" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        <StackPanel>
+            <TextBox x:Name="newTaskText" Width="250" Watermark="Enter task description"/>
+            <ComboBox x:Name="filterCombo" Width="250" SelectedIndex="0" SelectionChanged="OnFilterChanged">
+                <ComboBoxItem>All Tasks</ComboBoxItem>
+                <ComboBoxItem>Low Priority</ComboBoxItem>
+                <ComboBoxItem>Medium Priority</ComboBoxItem>
+                <ComboBoxItem>High Priority</ComboBoxItem>
+            </ComboBox>
+            <ListBox x:Name="taskList" Width="250"/>
+            <ComboBox x:Name="priorityCombo" Width="250" SelectedIndex="1">
+                <ComboBoxItem>Low Priority</ComboBoxItem>
+                <ComboBoxItem>Medium Priority</ComboBoxItem>
+                <ComboBoxItem>High Priority</ComboBoxItem>
+            </ComboBox>
+        </StackPanel>
+
+        <StackPanel>
+            <Button x:Name="addButton" Click="OnAddClick">Add</Button>
+            <Button x:Name="removeButton" Click="OnRemoveClick">Remove</Button>
+            <Button x:Name="toggleButton" Click="OnToggleClick">Toggle</Button>
+        </StackPanel>
+    </StackPanel>
+
+</Window>
